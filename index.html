@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis Tahsin</title><style>
+body{font-family:Arial;background:linear-gradient(135deg,#d1fae5,#fef3c7);margin:0;padding:18px;text-align:center}
+.kotak{background:#fff;max-width:560px;margin:auto;padding:24px;border-radius:24px;border:4px solid #10b981}
+h2{color:#065f46}.ket{background:#ecfdf5;border:2px dashed #10b981;padding:14px;border-radius:16px;line-height:1.6}
+button{display:block;width:100%;padding:15px;margin:10px 0;border:0;border-radius:16px;background:#e8f1ff;font-size:16px;font-weight:bold}
+.mulai{background:#059669;color:#fff}.toko{background:#16a34a;color:#fff;font-weight:bold;text-decoration:none;padding:15px;border-radius:16px;display:block;margin-top:16px}
+#soal{font-size:20px;font-weight:bold}.bar{height:14px;background:#eee;border-radius:20px;overflow:hidden}.isi{height:100%;background:#22c55e}
+.benar{background:#dcfce7;border:2px solid #22c55e;padding:16px;border-radius:16px}.salah{background:#fee2e2;border:2px solid #ef4444;padding:16px;border-radius:16px}.nilai{font-size:52px;color:#065f46}
+</style></head><body><div class="kotak">
+<div style="font-size:44px">📖🕌✏️</div><h2>Kuis Tahsin</h2>
+<div id="isi"><div class="ket">🌟 Soal <b>tidak diulang</b> sampai semua habis keputar<br>🎲 Setiap main <b>20 soal</b><br>🏆 Di akhir keluar <b>nilai dan bintang</b></div>
+<button class="mulai" onclick="mulai('surah')">📖 NAMA SURAH</button>
+<button class="mulai" onclick="mulai('sifat')">🔤 SIFAT HURUF</button>
+<button class="mulai" onclick="mulai('campur')">🎲 CAMPURAN</button></div>
+<a class="toko" href="https://lynk.id/ummualfatihstore">🛒 Kunjungi Toko Kami</a></div>
+<script>
+const sifat=`Pengertian Al-Hams adalah|Tidak keluar nafas|Keluar nafas|Suara tertahan|Suara mengalir|1
+Lawan Al-Hams adalah|Ar-Rakhawah|Al-Jahr|Al-Istifal|Al-Ishmat|1
+Huruf Al-Hams ada|7|8|10|5|2
+Jembatan keledai Al-Hams|Lin Umar|Fahatsahu Syakhshun Sakat|Ajd Qathin Bakat|Firra Min Lubb|1
+Pengertian Asy-Syiddah|Suara mengalir|Keluar nafas|Suara tertahan|Pangkal lidah naik|2
+Lawan Asy-Syiddah|Al-Jahr|Ar-Rakhawah|Al-Infithah|Al-Ishmat|1
+Huruf Asy-Syiddah ada|5|7|8|10|2
+Jembatan keledai Asy-Syiddah|Ajd Qathin Bakat|Lin Umar|Khushsha Dhaghtin Qizh|Firra Min Lubb|0
+Huruf pertengahan Syiddah dan Rakhawah disebut|Al-Hams|At-Tawassuth|Al-Idzlaq|Ash-Shafir|1
+Huruf At-Tawassuth|Lin Umar|Firra Min Lubb|Quthbu Jadin|Shad Dhad Tha Zha|0
+Pengertian Al-Isti'la|Pangkal lidah turun|Pangkal lidah naik ke atas|Tengah lidah turun|Keluar nafas|1
+Lawan Al-Isti'la|Al-Jahr|Al-Infithah|Al-Istifal|Al-Ishmat|2
+Huruf Al-Isti'la ada|4|5|7|8|2
+Jembatan keledai Al-Isti'la|Lin Umar|Khushsha Dhaghtin Qizh|Firra Min Lubb|Quthbu Jadin|1
+Pengertian Al-Ithbaq|Tengah lidah turun|Pangkal dan tengah lidah naik ke langit-langit|Suara memantul|Angin menyebar|1
+Lawan Al-Ithbaq|Al-Istifal|Al-Infithah|Ar-Rakhawah|Al-Jahr|1
+Huruf Al-Ithbaq adalah|Shad Dhad Tha Zha|Qaf Tha Ba Jim Dal|Shad Za Sin|Waw Ya|0
+Pengertian Al-Idzlaq|Keluarnya sulit|Keluarnya mudah di ujung lidah atau bibir|Suara tertahan|Pangkal lidah naik|1
+Lawan Al-Idzlaq|Al-Infithah|Al-Ishmat|Al-Jahr|Al-Istifal|1
+Jembatan keledai Al-Idzlaq|Lin Umar|Firra Min Lubb|Ajd Qathin Bakat|Khushsha Dhaghtin Qizh|1
+Sifat yang memiliki lawan ada|7|5 pasang|10|4 pasang|1
+Pengertian Ash-Shafir|Suara memantul|Suara tambahan menyerupai desis|Suara belok|Suara memanjang|1
+Huruf Ash-Shafir adalah|Shad Za Sin|Waw Ya|Lam Ra|Sya|0
+Pengertian Al-Qalqalah|Angin menyebar|Suara lembut|Suara memantul atau bergetar|Ujung lidah bergetar|2
+Jembatan keledai Al-Qalqalah|Firra Min Lubb|Quthbu Jadin|Lin Umar|Ajd Qathin Bakat|1
+Pengertian Al-Lin|Suara memantul|Mengeluarkan suara dengan lembut|Angin menyebar|Suara belok|1
+Huruf Al-Lin adalah|Lam Ra|Waw Ya|Shad Za Sin|Sya|1
+Pengertian Al-Inhiraf|Suara memanjang|Suara belok|Suara desis|Suara tertahan|1
+Huruf Al-Inhiraf adalah|Waw Ya|Lam Ra|Ra saja|Dhad|1
+Pada huruf Lam, suara belok|Dari kanan kiri ke tengah|Dari tengah ke kanan dan kiri lidah|Ke bibir|Ke hidung|1
+Pada huruf Ra, suara belok|Dari tengah ke kanan kiri|Dari kanan dan kiri lidah ke tengah|Ke bibir|Tidak belok|1
+Pengertian At-Takrir|Ujung lidah bergetar|Angin menyebar|Suara lembut|Suara memantul|0
+Huruf At-Takrir adalah|Lam|Ra|Sya|Dhad|1
+Pengertian At-Tafasysyi|Suara memanjang|Angin menyebar di mulut|Suara desis|Suara belok|1
+Huruf At-Tafasysyi adalah|Sin|Sya|Shad|Za|1
+Pengertian Al-Istithalah|Suara belok|Suara memanjang|Suara lembut|Keluar nafas|1
+Huruf Al-Istithalah adalah|Tha|Zha|Dhad|Shad|2
+Dhad memanjang karena|Lidah terdorong ke depan menyentuh gusi atas depan|Bibir menutup|Nafas keluar|Ujung lidah bergetar|0
+Sifat tidak memiliki lawan ada|5|7|10|8|1
+Sifat huruf seluruhnya ada|12|17|20|10|1`.split("\n").map(x=>x.split("|"));
+const surah=`1|Al-Fatihah|Pembuka|Ummul Kitab|Induk Al-Qur'an
+2|Al-Baqarah|Sapi Betina|Fusthathul Qur'an|Puncak Al-Qur'an
+3|Ali Imran|Keluarga Imran|Az-Zahrawain|Dua yang bercahaya
+4|An-Nisa|Wanita||
+5|Al-Ma'idah|Hidangan||
+6|Al-An'am|Binatang Ternak||
+7|Al-A'raf|Tempat Tertinggi||
+8|Al-Anfal|Harta Rampasan Perang||
+9|At-Taubah|Pengampunan|Al-Bara'ah|Berlepas diri
+10|Yunus|Nabi Yunus||
+11|Hud|Nabi Hud||
+12|Yusuf|Nabi Yusuf||
+13|Ar-Ra'd|Guruh||
+14|Ibrahim|Nabi Ibrahim||
+15|Al-Hijr|Kaum Tsamud||
+16|An-Nahl|Lebah|An-Ni'am|Nikmat-nikmat
+17|Al-Isra|Memperjalankan Malam Hari|Bani Israil|Keturunan Israil
+18|Al-Kahfi|Gua||
+19|Maryam|Maryam||
+20|Thaha|Thaha||
+21|Al-Anbiya|Para Nabi||
+22|Al-Hajj|Haji||
+23|Al-Mu'minun|Orang-orang Mukmin||
+24|An-Nur|Cahaya||
+25|Al-Furqan|Pembeda||
+26|Asy-Syu'ara|Para Penyair||
+27|An-Naml|Semut||
+28|Al-Qashash|Kisah-kisah||
+29|Al-Ankabut|Laba-laba||
+30|Ar-Rum|Bangsa Romawi||
+31|Luqman|Luqman||
+32|As-Sajdah|Sujud||
+33|Al-Ahzab|Golongan yang Bersekutu||
+34|Saba|Kaum Saba||
+35|Fathir|Pencipta||
+36|Yasin|Yasin|Qalbul Qur'an|Jantung Al-Qur'an
+37|Ash-Shaffat|Barisan-barisan||
+38|Shad|Shad||
+39|Az-Zumar|Rombongan-rombongan||
+40|Ghafir|Maha Pengampun|Al-Mu'min|Orang Mukmin
+41|Fushshilat|Dijelaskan|Ha Mim Sajdah|
+42|Asy-Syura|Musyawarah||
+43|Az-Zukhruf|Perhiasan||
+44|Ad-Dukhan|Kabut||
+45|Al-Jatsiyah|Berlutut||
+46|Al-Ahqaf|Bukit-bukit Pasir||
+47|Muhammad|Nabi Muhammad|Al-Qital|Peperangan
+48|Al-Fath|Kemenangan||
+49|Al-Hujurat|Kamar-kamar||
+50|Qaf|Qaf||
+51|Adz-Dzariyat|Angin yang Menerbangkan||
+52|Ath-Thur|Bukit||
+53|An-Najm|Bintang||
+54|Al-Qamar|Bulan||
+55|Ar-Rahman|Maha Pengasih|'Arusul Qur'an|Pengantin Al-Qur'an
+56|Al-Waqi'ah|Hari Kiamat||
+57|Al-Hadid|Besi||
+58|Al-Mujadalah|Wanita yang Mengajukan Gugatan||
+59|Al-Hasyr|Pengusiran||
+60|Al-Mumtahanah|Wanita yang Diuji||
+61|Ash-Shaff|Barisan||
+62|Al-Jumu'ah|Hari Jumat||
+63|Al-Munafiqun|Orang-orang Munafik||
+64|At-Taghabun|Hari Ditampakkan Kesalahan||
+65|Ath-Thalaq|Talak||
+66|At-Tahrim|Mengharamkan||
+67|Al-Mulk|Kerajaan|Al-Munjiyah|Penyelamat
+68|Al-Qalam|Pena|Nun|
+69|Al-Haqqah|Hari Kiamat||
+70|Al-Ma'arij|Tempat Naik||
+71|Nuh|Nabi Nuh||
+72|Al-Jinn|Jin||
+73|Al-Muzzammil|Orang yang Berselimut||
+74|Al-Muddatsir|Orang yang Berkemul||
+75|Al-Qiyamah|Hari Kiamat||
+76|Al-Insan|Manusia|Ad-Dahr|Masa
+77|Al-Mursalat|Malaikat yang Diutus||
+78|An-Naba|Berita Besar||
+79|An-Nazi'at|Malaikat yang Mencabut||
+80|'Abasa|Bermuka Masam||
+81|At-Takwir|Menggulung||
+82|Al-Infithar|Terbelah||
+83|Al-Muthaffifin|Orang yang Curang||
+84|Al-Insyiqaq|Terbelah||
+85|Al-Buruj|Gugusan Bintang||
+86|Ath-Thariq|Yang Datang di Malam Hari||
+87|Al-A'la|Maha Tinggi||
+88|Al-Ghasyiyah|Hari Pembalasan||
+89|Al-Fajr|Fajar||
+90|Al-Balad|Negeri||
+91|Asy-Syams|Matahari||
+92|Al-Lail|Malam||
+93|Adh-Dhuha|Waktu Dhuha||
+94|Asy-Syarh|Melapangkan|Al-Insyirah|Kelapangan
+95|At-Tin|Buah Tin||
+96|Al-'Alaq|Segumpal Darah|Iqra|Bacalah
+97|Al-Qadr|Kemuliaan||
+98|Al-Bayyinah|Bukti Nyata|Lam Yakun|
+99|Az-Zalzalah|Guncangan||
+100|Al-'Adiyat|Kuda Perang Berlari Kencang||
+101|Al-Qari'ah|Hari Kiamat||
+102|At-Takatsur|Bermegah-megahan||
+103|Al-'Ashr|Masa||
+104|Al-Humazah|Pengumpat||
+105|Al-Fil|Gajah||
+106|Quraisy|Suku Quraisy||
+107|Al-Ma'un|Barang yang Berguna||
+108|Al-Kautsar|Nikmat yang Banyak||
+109|Al-Kafirun|Orang-orang Kafir||
+110|An-Nashr|Pertolongan||
+111|Al-Lahab|Sabut Api|Al-Masad|Sabut
+112|Al-Ikhlas|Ikhlas||
+113|Al-Falaq|Waktu Subuh|Al-Mu'awwidzatain|Dua Pelindung
+114|An-Nas|Manusia|Al-Mu'awwidzatain|Dua Pelindung
+`.split("\n").map(x=>x.split("|"));
+function acak(a){return [...a].sort(()=>Math.random()-.5)}
+function pilihan(benar,semua){let o=acak([...new Set(semua.filter(x=>x&&x!=benar))]).slice(0,3);o.push(benar);return acak(o)}
+let poolSifat=sifat.map((s,i)=>({id:"f"+i,q:s[0]+"...",o:s.slice(1,5),a:+s[5]}));
+let poolSurah=[];
+surah.forEach(s=>{
+let nama=surah.map(x=>x[1]),arti=surah.map(x=>x[2]);
+let o=pilihan(s[1],nama);poolSurah.push({id:"n"+s[0],q:"Surah ke-"+s[0]+" namanya...",o:o,a:o.indexOf(s[1])});
+o=pilihan(s[2],arti);poolSurah.push({id:"m"+s[0],q:"Arti surah "+s[1]+" adalah...",o:o,a:o.indexOf(s[2])});
+if(arti.filter(x=>x==s[2]).length==1){o=pilihan(s[1],nama);poolSurah.push({id:"r"+s[0],q:"Surah yang artinya "+s[2]+" adalah...",o:o,a:o.indexOf(s[1])})}
+if(s[3]){o=pilihan(s[1],nama);poolSurah.push({id:"a"+s[0],q:s[3]+" adalah nama lain surah...",o:o,a:o.indexOf(s[1])})}
+});
+let soal=[],no=0,skor=0,mode="";
+function mulai(m){mode=m;let pool=m=="surah"?poolSurah:m=="sifat"?poolSifat:[...poolSurah,...poolSifat];
+let kunci="tahsin_"+m,terpakai=JSON.parse(localStorage.getItem(kunci)||"[]");
+let sisa=acak(pool.filter(x=>!terpakai.includes(x.id)));
+if(sisa.length<20){let awal=sisa;terpakai=awal.map(x=>x.id);sisa=[...awal,...acak(pool.filter(x=>!terpakai.includes(x.id)))]} 
+soal=sisa.slice(0,20);terpakai=[...new Set([...terpakai,...soal.map(x=>x.id)])];
+localStorage.setItem(kunci,JSON.stringify(terpakai));no=0;skor=0;tampil()}
+function tampil(){if(no>=20){let n=skor*5,b=n>=90?"⭐⭐⭐":n>=70?"⭐⭐":n>=50?"⭐":"💪";
+isi.innerHTML=`<div class="ket"><h3>🎉 Kuis Selesai!</h3><div style="font-size:34px">${b}</div><p>✅ Benar: <b>${skor}</b> ❌ Salah: <b>${20-skor}</b></p><div class="nilai">${n}</div></div><button class="mulai" onclick="mulai(mode)">🔁 MAIN LAGI</button><button onclick="location.reload()">🏠 PILIH MATERI</button>`;return}
+let s=soal[no];isi.innerHTML=`<p>📝 Soal <b>${no+1}</b> dari 20 | ✅ Benar: <b>${skor}</b></p><div class="bar"><div class="isi" style="width:${no*5}%"></div></div><p id="soal">${s.q}</p>`+s.o.map((x,i)=>`<button onclick="jawab(${i})">${"ABCD"[i]}. ${x}</button>`).join("")}
+function jawab(i){let s=soal[no],b=i==s.a;if(b)skor++;
+isi.innerHTML=`<p>📝 Soal <b>${no+1}</b> dari 20</p><div class="${b?"benar":"salah"}">${b?"🎉 <b>Benar!</b>":"😊 <b>Belum tepat</b><br>Kamu menjawab: <b>"+s.o[i]+"</b>"}<br><br>Jawaban yang benar: <b>${s.o[s.a]}</b></div><button class="mulai" onclick="no++;tampil()">${no==19?"🏆 LIHAT NILAI":"➡️ SOAL BERIKUTNYA"}</button>`}
+</script></body></html>
